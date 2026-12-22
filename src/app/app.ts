@@ -16,4 +16,14 @@ export class App {
     this.currentPage = page;
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
+
+  confirmedPage: 'home' | 'city' | null = null;
+
+  confirmChoice(page: 'home' | 'city'): void {
+    this.confirmedPage = page;
+  }
+
+  closeConfirmation(): void {
+    this.confirmedPage = null;
+  }
 }

@@ -19,11 +19,11 @@
             <span>🎁</span>
           </div>
 
-          <p class="eyebrow">JAG HAR EN LITEN PLAN...</p>
+          <p class="eyebrow">NU ÄR DET JUL IGEN... DET TYCKER JAG ATT VI SKA FIRA, TILLSAMMANS</p>
 
           <h1>
             Okej, nu ska vi<br>
-            <span>hitta på något.</span>
+            <span>hitta på något!</span>
           </h1>
 
           <p class="intro">
@@ -36,11 +36,11 @@
 
           <p class="description">
             Därför har jag ordnat två olika kvällar åt oss.
-            Du väljer vad du känner för – jag tar hand om resten.
+            Du väljer vad du känner för, jag tar hand om resten.
           </p>
 
           <button class="start-button" (click)="navigateTo('choice')">
-            <span>Okej, visa mig!</span>
+            <span>Vägen till dina val</span>
             <span class="button-arrow">→</span>
           </button>
 
@@ -78,12 +78,12 @@
 
           <h1>
             Vad känner du<br>
-            <span>för ikväll?</span>
+            <span>för en kväll?</span>
           </h1>
 
           <p class="choice-intro">
             Jag har två idéer. Båda innebär kvalitetstid,
-            god mat och framför allt – inget ansvar för
+            god mat och framför allt, inget ansvar för
             någon annan än oss själva.
           </p>
 
@@ -226,7 +226,7 @@
               <h3>En liten start</h3>
               <p>
                 Något gott att börja kvällen med.
-                En aptitretare och ett glas i handen.
+                En aptitretare och ett glas i handen eller varje hand.
               </p>
             </div>
             <span class="menu-emoji">🥂</span>
@@ -240,6 +240,8 @@
               <p>
                 Här lägger vi krutet. En ordentlig
                 huvudrätt som förtjänar lite extra tid.
+                Denna avnjuter vi tillsammans med en god
+                flaska rött.
               </p>
             </div>
             <span class="menu-emoji">🍝</span>
@@ -253,7 +255,8 @@
               <p>
                 Något sött att avsluta med.
                 För man kan ju inte sluta på topp
-                utan en dessert.
+                utan en dessert. Till desserten kommer
+                det serveras en utsökt drink.
               </p>
             </div>
             <span class="menu-emoji">🍰</span>
@@ -272,6 +275,13 @@
             </p>
           </div>
         </div>
+
+        <button
+          class="confirm-button"
+          (click)="confirmChoice('home')">
+          <span>Ja, det här väljer jag!</span>
+          <span class="confirm-icon">♥</span>
+        </button>
 
         <button
           type="button"
@@ -355,12 +365,13 @@
                 <h3>Vi möts upp</h3>
                 <p>
                   Vi ses på stan och börjar kvällen
-                  med något gott i glaset.
+                  med något gott i glaset, påfyllning
+                  är tillåtet!
                 </p>
 
                 <div class="location-tag">
                   <span>📍</span>
-                  <span>Bar Prinsen</span>
+                  <span>Lokal bar</span>
                 </div>
               </div>
 
@@ -374,7 +385,7 @@
               </div>
 
               <div class="timeline-details">
-                <span class="timeline-time">17:00</span>
+                <span class="timeline-time">18:00</span>
                 <h3>Dags för middag</h3>
                 <p>
                   Ett bord väntar på oss. God mat,
@@ -402,8 +413,8 @@
                 <h3>Vi tar kvällen som den kommer</h3>
                 <p>
                   Kanske en drink till, kanske en
-                  liten promenad eller något helt annat.
-                  Inget är bråttom.
+                  klubb där vi kan rulla hatt  eller något helt annat.
+                  Inget bestämt, inga måsten.
                 </p>
               </div>
 
@@ -442,6 +453,13 @@
         </div>
 
         <button
+          class="confirm-button"
+          (click)="confirmChoice('city')">
+          <span>Ja, det här väljer jag!</span>
+          <span class="confirm-icon">♥</span>
+        </button>
+
+        <button
           type="button"
           class="city-back-button"
           (click)="navigateTo('choice')">
@@ -459,5 +477,38 @@
   </section>
 }
 
+@if (confirmedPage !== null) {
+  <div class="confirmation-overlay">
+    <div class="celebration-confetti"></div>
+
+    <div class="confirmation-card">
+      <div class="confirmation-heart">♥</div>
+
+      <span class="confirmation-eyebrow">
+        DET ÄR BESTÄMT!
+      </span>
+
+      <h2>Underbart! ❤️</h2>
+
+      <p>
+        @if (confirmedPage === 'home') {
+          Då blir det en mysig kväll hemma.
+        } @else {
+          Då blir det en kväll på stan!
+        }
+      </p>
+
+      <p class="confirmation-subtext">
+        Nu har jag något att se fram emot, och planera!
+      </p>
+
+      <button
+        class="confirmation-close"
+        (click)="closeConfirmation()">
+        Jag längtar!
+      </button>
+    </div>
+  </div>
+}
 
 </main>
