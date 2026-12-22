@@ -17,6 +17,7 @@
             "polyfills": [
               "zone.js"
             ],
+            "outputPath": "dist/julklapp",
             "tsConfig": "tsconfig.app.json",
             "assets": [
               {
